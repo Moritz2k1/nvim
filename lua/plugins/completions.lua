@@ -16,7 +16,7 @@ return {
 			},
 		},
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer", "lazydev", "omni" },
+			default = { "lsp", "path", "snippets", "buffer", "lazydev" },
 		},
 		fuzzy = { implementation = "prefer_rust_with_warning" },
 	},

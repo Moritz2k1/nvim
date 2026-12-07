@@ -20,6 +20,7 @@ return {
 
 			-- My parsers
 			"c",
+			"c_sharp",
 			"java",
 			"html",
 			"css",
