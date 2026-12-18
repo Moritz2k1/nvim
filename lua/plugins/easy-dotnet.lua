@@ -5,8 +5,8 @@ return {
 		local dotnet = require("easy-dotnet")
 		dotnet.setup({
 			managed_terminal = {
-				auto_hide = false, -- auto hides terminal if exit code is 0
-				auto_hide_delay = 1000, -- delay before auto hiding, 0 = instant
+				auto_hide = false,
+				auto_hide_delay = 1000,
 				mappings = {
 					next_tab = { lhs = "<Tab>", desc = "Next terminal tab" },
 					prev_tab = { lhs = "<S-Tab>", desc = "Previous terminal tab" },
@@ -150,7 +150,8 @@ return {
 					spinner:start_spinner(function() return start_event.job.name end)
 					---@param finished_event easy-dotnet.Job.Event
 					return function(finished_event)
-						spinner:stop_spinner(finished_event.result.msg, finished_event.result.level)
+						local result = finished_event.result --[[@as easy-dotnet.Job.Result]]
+						spinner:stop_spinner(result.msg, result.level)
 					end
 				end,
 			},
@@ -164,6 +165,28 @@ return {
 					upgrade_all = { lhs = "<leader>pa", desc = "upgrade all outdated packages" },
 				},
 			},
+		})
+
+		vim.api.nvim_create_autocmd("BufWritePost", {
+			group = vim.api.nvim_create_augroup("easy-dotnet-attach-new-files", { clear = true }),
+			pattern = { "*.cs", "*.razor" },
+			callback = function(args)
+				local buf = args.buf
+				if #vim.lsp.get_clients({ name = "easy_dotnet", bufnr = buf }) > 0 then
+					return
+				end
+
+				local uri = vim.uri.from_buf(buf)
+				for _, client in ipairs(vim.lsp.get_clients({ name = "easy_dotnet" })) do
+					client:notify("workspace/didChangeWatchedFiles", { changes = { { uri = uri, type = 1 } } })
+				end
+
+				vim.schedule(function()
+					if vim.api.nvim_buf_is_valid(buf) then
+						vim.api.nvim_exec_autocmds("FileType", { buffer = buf, modeline = false })
+					end
+				end)
+			end,
 		})
 	end,
 }
