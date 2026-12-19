@@ -15,7 +15,6 @@ return {
 					hide_panel = { lhs = "q", desc = "Hide terminal panel" },
 				},
 			},
-			-- Optional configuration for external terminals (matches nvim-dap structure)
 			external_terminal = nil,
 			projx_lsp = {
 				enabled = true,
