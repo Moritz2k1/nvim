@@ -100,3 +100,22 @@ map("n", "<leader>lg", function() Snacks.lazygit() end, { desc = "Lazygit" })
 map("n", "<leader>un", function() Snacks.notifier.hide() end, { desc = "Dismiss All Notifications" })
 map({ "n", "t" }, "]]", function() Snacks.words.jump(vim.v.count1) end, { desc = "Next Reference" })
 map({ "n", "t" }, "[[", function() Snacks.words.jump(-vim.v.count1) end, { desc = "Prev Reference" })
+
+-- Debugger
+map("n", "<F5>", function() require("dap").continue() end, { desc = "Debug: Start/Continue" })
+map("n", "<F10>", function() require("dap").step_over() end, { desc = "Debug: Step Over" })
+map("n", "<F11>", function() require("dap").step_into() end, { desc = "Debug: Step Into" })
+map("n", "<F12>", function() require("dap").step_out() end, { desc = "Debug: Step Out" })
+map("n", "<leader>db", function() require("dap").toggle_breakpoint() end, { desc = "Debug: Toggle Breakpoint" })
+map(
+	"n",
+	"<leader>dB",
+	function() require("dap").set_breakpoint(vim.fn.input("Condition: ")) end,
+	{ desc = "Debug: Conditional Breakpoint" }
+)
+map("n", "<leader>dc", function() require("dap").continue() end, { desc = "Debug: Start/Continue" })
+map("n", "<leader>dl", function() require("dap").run_last() end, { desc = "Debug: Run Last" })
+map("n", "<leader>dr", function() require("dap").repl.toggle() end, { desc = "Debug: Toggle REPL" })
+map("n", "<leader>dt", function() require("dap").terminate() end, { desc = "Debug: Terminate" })
+map("n", "<leader>du", function() require("dapui").toggle() end, { desc = "Debug: Toggle UI" })
+map({ "n", "v" }, "<leader>de", function() require("dapui").eval() end, { desc = "Debug: Eval" })
