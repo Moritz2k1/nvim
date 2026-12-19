@@ -1,5 +1,6 @@
 return {
 	"akinsho/toggleterm.nvim",
+	cmd = "ToggleTerm",
 	opts = {
 		direction = "float",
 		float_opts = {
