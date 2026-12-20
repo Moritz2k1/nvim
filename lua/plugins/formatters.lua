@@ -9,7 +9,6 @@ return {
 			css = { "prettier" },
 			javascript = { "prettier" },
 			typescript = { "prettier" },
-			vue = { "prettier" },
 			markdown = { "prettier" },
 			xml = { "xmllint" },
 			json = { "prettier" },

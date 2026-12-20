@@ -79,7 +79,7 @@ vim.schedule(function() opt.clipboard = "unnamedplus" end)
 
 -- Matches prettier 2-space indent for web stuff
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "html", "css", "javascript", "typescript", "vue" },
+	pattern = { "html", "css", "javascript", "typescript" },
 	callback = function()
 		vim.bo.shiftwidth = 2
 		vim.bo.tabstop = 2
