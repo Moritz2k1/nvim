@@ -35,8 +35,7 @@ lua/plugins/
 | [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim)               | Floating terminal                                                                                       |
 | [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)                | Statusline                                                                                              |
 | [noice.nvim](https://github.com/folke/noice.nvim)                           | UI for cmdline/messages                                                                                 |
-| [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim)    | Live markdown preview in browser                                                                        |
-| [live-server.nvim](https://github.com/barrettruth/live-server.nvim)         | Live-reloading local dev server                                                                         |
+| [live-preview.nvim](https://github.com/brianhuster/live-preview.nvim)       | Live browser preview for Markdown and HTML/CSS/JS                                                       |
 | [claude-code.nvim](https://github.com/greggh/claude-code.nvim)              | Claude Code in a split                                                                                  |
 | [rose-pine](https://github.com/rose-pine/neovim)                            | Rose Pine Colorscheme                                                                                   |
 
@@ -45,8 +44,8 @@ lua/plugins/
 Needs macOS with [Homebrew](https://brew.sh) and Xcode (App Store). On a new machine run:
 
 ```zsh
-brew install neovim git node ripgrep fd lazygit gh tree-sitter-cli \
-  lua-language-server vscode-langservers-extracted marksman stylua clang-format prettier eslint maven
+brew install neovim git node ripgrep fd lazygit gh tree-sitter-cli lua-language-server \
+vscode-langservers-extracted marksman stylua clang-format prettier eslint maven
 brew install --cask dotnet-sdk claude-code font-meslo-lg-nerd-font
 
 npm install -g @typescript/native-preview
