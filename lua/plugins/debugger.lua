@@ -47,5 +47,6 @@ return {
 			},
 		}
 		dap.configurations.c = lldb_config
+		dap.configurations.swift = lldb_config
 	end,
 }
