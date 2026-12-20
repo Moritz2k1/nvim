@@ -27,8 +27,7 @@ lua/plugins/
 | [nvim-lint](https://github.com/mfussenegger/nvim-lint)                      | Linting on save                                                                                         |
 | [nvim-java](https://github.com/nvim-java/nvim-java)                         | Java LSP setup                                                                                          |
 | [easy-dotnet.nvim](https://github.com/GustavEikaas/easy-dotnet.nvim)        | C#/.NET: Roslyn LSP, build, run, test and debug                                                         |
-| [xcodebuild.nvim](https://github.com/wojciech-kulik/xcodebuild.nvim)        | Build, run, test and debug Xcode projects                                                               |
-| [nvim-dap](https://github.com/mfussenegger/nvim-dap)                        | Debugger (lldb for C/Swift)                                                                             |
+| [nvim-dap](https://github.com/mfussenegger/nvim-dap)                        | Debugger (lldb for C)                                                                                   |
 | [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui)                      | Debugger UI                                                                                             |
 | [nvim-dap-virtual-text](https://github.com/theHamsta/nvim-dap-virtual-text) | Inline variable values while debugging                                                                  |
 | [nvim-autopairs](https://github.com/windwp/nvim-autopairs)                  | Auto-close brackets/quotes                                                                              |
@@ -47,8 +46,7 @@ Needs macOS with [Homebrew](https://brew.sh) and Xcode (App Store). On a new mac
 
 ```zsh
 brew install neovim git node ripgrep fd lazygit gh tree-sitter-cli \
-  lua-language-server vscode-langservers-extracted marksman stylua clang-format prettier eslint \
-  maven xcode-build-server xcbeautify xcp
+  lua-language-server vscode-langservers-extracted marksman stylua clang-format prettier eslint maven
 brew install --cask dotnet-sdk claude-code font-meslo-lg-nerd-font
 
 npm install -g @typescript/native-preview
@@ -58,27 +56,21 @@ git clone https://github.com/Moritz2k1/nvim.git ~/.config/nvim
 nvim
 ```
 
-| Package                        | Used for                                   |
-| ------------------------------ | ------------------------------------------ |
-| ripgrep, fd                    | File/text search                           |
-| lazygit, gh                    | Git UI, GitHub integration                 |
-| tree-sitter-cli                | Compiling treesitter parsers               |
-| lua-language-server            | Lua LSP                                    |
-| vscode-langservers-extracted   | HTML/CSS/JSON LSPs                         |
-| marksman                       | Markdown LSP                               |
-| @typescript/native-preview     | `tsgo`, TS7 native TypeScript LSP          |
-| stylua, clang-format, prettier | Formatters (Lua, C, web/Markdown/JSON)     |
-| eslint                         | JS/TS linter                               |
-| maven                          | Java build (nvim-java installs jdtls)      |
-| xcode-build-server             | Makes sourcekit-lsp work in Xcode projects |
-| xcbeautify                     | Readable Xcode build logs                  |
-| xcp                            | Keeps the .xcodeproj in sync with files    |
-| dotnet-sdk, EasyDotnet         | C#/.NET (Roslyn LSP gets installed by it)  |
-| claude-code                    | `claude` CLI for claude-code.nvim          |
+| Package                        | Used for                                  |
+| ------------------------------ | ----------------------------------------- |
+| ripgrep, fd                    | File/text search                          |
+| lazygit, gh                    | Git UI, GitHub integration                |
+| tree-sitter-cli                | Compiling treesitter parsers              |
+| lua-language-server            | Lua LSP                                   |
+| vscode-langservers-extracted   | HTML/CSS/JSON LSPs                        |
+| marksman                       | Markdown LSP                              |
+| @typescript/native-preview     | `tsgo`, TS7 native TypeScript LSP         |
+| stylua, clang-format, prettier | Formatters (Lua, C, web/Markdown/JSON)    |
+| eslint                         | JS/TS linter                              |
+| maven                          | Java build (nvim-java installs jdtls)     |
+| dotnet-sdk, EasyDotnet         | C#/.NET (Roslyn LSP gets installed by it) |
+| claude-code                    | `claude` CLI for claude-code.nvim         |
 
-Swift, clangd, lldb and xmllint come with Xcode.
+clangd, lldb and xmllint come with Xcode.
 
-Per project:
-
-- Xcode project: run `:XcodebuildSetup` once.
-- EF Core migrations: `dotnet tool install -g dotnet-ef`.
+For EF Core migrations also run `dotnet tool install -g dotnet-ef`.

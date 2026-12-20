@@ -4,7 +4,6 @@ return {
 		formatters_by_ft = {
 			lua = { "stylua" },
 			c = { "clang_format" },
-			swift = { "swift" },
 			html = { "prettier" },
 			css = { "prettier" },
 			javascript = { "prettier" },

@@ -22,7 +22,6 @@ return {
 			"c",
 			"c_sharp",
 			"java",
-			"swift",
 			"html",
 			"css",
 			"javascript",

@@ -39,10 +39,6 @@ return {
 			filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
 		})
 
-		vim.lsp.config("sourcekit", {
-			filetypes = { "swift" },
-		})
-
 		vim.lsp.config("lemminx", {
 			filetypes = { "xml", "xsd", "xslt", "svg" },
 		})
@@ -54,7 +50,6 @@ return {
 		local servers = {
 			"lua_ls",
 			"clangd",
-			"sourcekit",
 			"html",
 			"cssls",
 			"marksman",
