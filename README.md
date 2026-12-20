@@ -70,6 +70,4 @@ nvim
 | dotnet-sdk, EasyDotnet         | C#/.NET (Roslyn LSP gets installed by it) |
 | claude-code                    | `claude` CLI for claude-code.nvim         |
 
-clangd, lldb and xmllint come with Xcode.
-
 For EF Core migrations also run `dotnet tool install -g dotnet-ef`.
